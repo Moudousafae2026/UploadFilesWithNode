@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Files</title>
+  </head>
+  <body>
+    <h2>Uploaded Files</h2>
+
+    <div id="gallery"></div>
+
+    <script>
+      fetch("http://localhost:3000/files")
+        .then((res) => res.json())
+        .then((files) => {
+          const gallery = document.getElementById("gallery");
+
+          files.forEach((file) => {
+            const img = document.createElement("img");
+
+            img.src = "http://localhost:3000/upload-files/" + file;
+
+            img.style.width = "200px";
+            img.style.margin = "10px";
+
+            gallery.appendChild(img);
+          });
+        });
+    </script>
+  </body>
+</html>
